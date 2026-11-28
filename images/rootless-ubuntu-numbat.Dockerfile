@@ -5,8 +5,8 @@ ARG RUNNER_VERSION=2.338.2
 ARG RUNNER_CONTAINER_HOOKS_VERSION=0.8.1
 
 # Docker and Compose arguments
-ARG DOCKER_VERSION=29.10.0
-ARG COMPOSE_VERSION=v5.8.0
+ARG DOCKER_VERSION=29.10.1
+ARG COMPOSE_VERSION=v5.8.1
 
 # Dumb-init version
 ARG DUMB_INIT_VERSION=1.2.5
@@ -124,8 +124,11 @@ RUN ARCH=$(echo ${TARGETPLATFORM} | cut -d / -f2) \
   && export ARCH \
   && if [ "$ARCH" = "arm64" ]; then export ARCH=aarch64 ; fi \
   && if [ "$ARCH" = "amd64" ]; then export ARCH=x86_64 ; fi \
-  && curl --create-dirs -L "https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-Linux-${ARCH}" -o /home/runner/bin/docker-compose ; \
-  chmod +x /home/runner/bin/docker-compose
+  && mkdir -p /home/runner/bin \
+  && install -d -o root -g root /usr/local/lib/docker/cli-plugins \
+  && curl -fL "https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-Linux-${ARCH}" -o /usr/local/lib/docker/cli-plugins/docker-compose \
+  && chmod 755 /usr/local/lib/docker/cli-plugins/docker-compose \
+  && ln -s /usr/local/lib/docker/cli-plugins/docker-compose /home/runner/bin/docker-compose
 
 # Squash it!
 FROM scratch AS final

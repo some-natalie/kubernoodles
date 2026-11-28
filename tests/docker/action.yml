@@ -28,9 +28,9 @@ runs:
     - name: "Docker compose test"
       shell: bash
       run: |
-        docker compose --version
-        if $? -ne 0; then
-          echo "- ❌ docker compose check failed" >> $GITHUB_STEP_SUMMARY
-        else
+        if docker compose version; then
           echo "- ✅ docker compose check succeeded" >> $GITHUB_STEP_SUMMARY
+        else
+          echo "- ❌ docker compose check failed" >> $GITHUB_STEP_SUMMARY
+          exit 1
         fi
