@@ -124,8 +124,10 @@ RUN ARCH=$(echo ${TARGETPLATFORM} | cut -d / -f2) \
   && export ARCH \
   && if [ "$ARCH" = "arm64" ]; then export ARCH=aarch64 ; fi \
   && if [ "$ARCH" = "amd64" ]; then export ARCH=x86_64 ; fi \
-  && curl --create-dirs -L "https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-Linux-${ARCH}" -o /home/runner/bin/docker-compose ; \
-  chmod +x /home/runner/bin/docker-compose
+  && mkdir -p /home/runner/bin \
+  && curl --create-dirs -fL "https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-Linux-${ARCH}" -o /home/runner/.docker/cli-plugins/docker-compose \
+  && chmod +x /home/runner/.docker/cli-plugins/docker-compose \
+  && ln -s /home/runner/.docker/cli-plugins/docker-compose /home/runner/bin/docker-compose
 
 # Squash it!
 FROM scratch AS final
