@@ -127,9 +127,10 @@ RUN ARCH=$(echo ${TARGETPLATFORM} | cut -d / -f2) \
   && if [ "$ARCH" = "arm64" ]; then export ARCH=aarch64 ; fi \
   && if [ "$ARCH" = "amd64" ]; then export ARCH=x86_64 ; fi \
   && mkdir -p /home/runner/bin \
-  && curl --create-dirs -fL "https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-Linux-${ARCH}" -o /home/runner/.docker/cli-plugins/docker-compose \
-  && chmod +x /home/runner/.docker/cli-plugins/docker-compose \
-  && ln -s /home/runner/.docker/cli-plugins/docker-compose /home/runner/bin/docker-compose
+  && install -d -o root -g root /usr/local/lib/docker/cli-plugins \
+  && curl -fL "https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-Linux-${ARCH}" -o /usr/local/lib/docker/cli-plugins/docker-compose \
+  && chmod 755 /usr/local/lib/docker/cli-plugins/docker-compose \
+  && ln -s /usr/local/lib/docker/cli-plugins/docker-compose /home/runner/bin/docker-compose
 
 # squash it!
 FROM scratch AS final
