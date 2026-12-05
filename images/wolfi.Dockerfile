@@ -3,7 +3,7 @@ FROM cgr.dev/chainguard/wolfi-base:latest AS build
 # Arguments
 ARG TARGETPLATFORM
 ARG RUNNER_VERSION=2.338.2
-ARG RUNNER_CONTAINER_HOOKS_VERSION=0.8.1
+ARG RUNNER_CONTAINER_HOOKS_VERSION=0.9.0
 ARG DOTNET_VERSION=9
 
 # Set up the non-root user (runner)
