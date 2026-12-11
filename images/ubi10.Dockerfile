@@ -2,7 +2,7 @@ FROM registry.access.redhat.com/ubi10-init:10.3 AS build
 
 # Arguments
 ARG TARGETPLATFORM
-ARG RUNNER_VERSION=2.338.2
+ARG RUNNER_VERSION=2.339.0
 ARG RUNNER_CONTAINER_HOOKS_VERSION=0.9.0
 
 # Shell setup
