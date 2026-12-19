@@ -2,8 +2,8 @@ FROM registry.access.redhat.com/ubi9/ubi-init:9.9 AS build
 
 # Arguments
 ARG TARGETPLATFORM
-ARG RUNNER_VERSION=2.339.0
-ARG RUNNER_CONTAINER_HOOKS_VERSION=0.9.0
+ARG RUNNER_VERSION=2.339.1
+ARG RUNNER_CONTAINER_HOOKS_VERSION=0.9.1
 
 # Shell setup
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
